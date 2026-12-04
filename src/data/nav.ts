@@ -14,7 +14,8 @@ export const NAV_GROUPS: NavGroup[] = [
     label: 'Solutions',
     links: [
       { label: 'Resources', href: '/resources' },
-      { label: 'All Services', href: '/services' }
+      { label: 'All Services', href: '/services' },
+      { label: 'How we work', href: '/process' }
     ]
   },
   {
@@ -28,6 +29,7 @@ export const NAV_GROUPS: NavGroup[] = [
 ];
 
 export const NAV_LINKS: NavLink[] = [
+  { label: 'How we work', href: '/process' },
   { label: 'Resources', href: '/resources' },
   { label: 'Insights', href: '/insights' },
   { label: 'Contact', href: '/contact' }
@@ -47,6 +49,7 @@ export const FOOTER_SOLUTIONS_LINKS: NavLink[] = [
 export const FOOTER_COMPANY_LINKS: NavLink[] = [
   { label: 'About Us & Vision', href: '/about' },
   { label: 'All Services', href: '/services' },
+  { label: 'How we work', href: '/process' },
   { label: 'Website packages', href: '/services/web-software-app-development' },
   { label: 'Resources', href: '/resources' },
   { label: 'Insights & News', href: '/insights' },

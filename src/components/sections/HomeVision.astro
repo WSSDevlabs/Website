@@ -1,37 +1,38 @@
 ---
+// Computer vision showcase. The boxes are real model output: each clip was run through
+// YOLO11 / YOLO-World offline and the detections saved to /public/data/vision/<id>.json
+// (time in seconds, boxes in % of the frame). The script below draws them in sync with
+// video.currentTime, so they move with the footage.
 import Container from '../ui/Container.astro';
 import SectionHead from '../ui/SectionHead.astro';
 import Pill from '../ui/Pill.astro';
 import VideoMedia from '../media/VideoMedia.astro';
 import { CLIPS } from '../../data/media';
 
-// Detection boxes drawn over the main clip (position in %, label, tone).
-const boxes = [
-  { x: 12, y: 42, w: 22, h: 34, label: 'Person 0.97', delay: 0 },
-  { x: 48, y: 30, w: 26, h: 40, label: 'Person 0.94', delay: 1.2 },
-  { x: 78, y: 52, w: 16, h: 26, label: 'Vehicle 0.91', delay: 2.4 }
-];
-
 const cases = [
   {
-    clip: CLIPS.cityTraffic,
-    title: 'Traffic and vehicle counting',
-    body: 'Count cars, bikes and trucks by lane, read queue length and flag stopped vehicles for smart city and plant gates.'
+    id: '4401',
+    clip: CLIPS.crowdJunction,
+    title: 'Traffic and people counting',
+    body: 'Count people, cars and bikes at a crossing or gate, and spot crowding before it becomes a problem.'
   },
   {
+    id: '33621',
     clip: CLIPS.wasteSorting,
-    title: 'Waste and material sorting',
-    body: 'Recognise plastic, paper and metal on the belt so sorting lines and waste-to-energy feed stay clean.'
+    title: 'PPE checks on waste handling',
+    body: 'Confirm gloves are on whenever hands touch waste, and log every shift without a supervisor watching.'
   },
   {
-    clip: CLIPS.cropIrrigation,
-    title: 'Crop and plantation health',
-    body: 'Spot stress, disease and gaps from drone or camera images, then see which rows need attention first.'
+    id: '11059',
+    clip: CLIPS.elephants,
+    title: 'Wildlife alerts for plantations',
+    body: 'Spot elephants at the forest edge and warn the estate team before the herd reaches the crop.'
   },
   {
-    clip: CLIPS.circuitMachine,
-    title: 'Defect inspection on the line',
-    body: 'Catch scratches, missing parts and wrong labels in real time, before a bad batch leaves the factory.'
+    id: '20770',
+    clip: CLIPS.parcelsConveyor,
+    title: 'Counting on the line',
+    body: 'Track every parcel or product on the conveyor, count output per hour and flag jams or missing items.'
   }
 ];
 ---
@@ -47,49 +48,42 @@ const cases = [
       ctaHref="/contact"
     />
 
-    <div class="mt-14 grid gap-4 lg:grid-cols-[1.5fr_1fr]">
-      <div class="relative min-h-[22rem] overflow-hidden rounded-[1.75rem] bg-black md:min-h-[30rem]">
-        <VideoMedia clip={CLIPS.cctvFeed} class="!absolute inset-0 h-full w-full" />
-        <div class="vision-overlay pointer-events-none absolute inset-0" aria-hidden="true">
-          {
-            boxes.map((b) => (
-              <div class="vision-box" style={`left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;animation-delay:${b.delay}s`}>
-                <span>{b.label}</span>
-              </div>
-            ))
-          }
-        </div>
-        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-6 md:p-8">
-          <h3 class="font-display text-xl font-bold tracking-tight md:text-2xl">Live detection on a camera feed</h3>
-          <p class="mt-1 max-w-md text-sm text-white/70">People, vehicles and objects found and tracked frame by frame. Illustrative footage and overlay.</p>
+    <div class="mt-14 grid gap-4 lg:grid-cols-[1.65fr_1fr]">
+      <!-- Main feed: real detections, live alerts -->
+      <div class="relative self-start overflow-hidden rounded-[1.75rem] bg-black" data-vision="31372" data-vision-main>
+        <div class="relative aspect-video">
+          <VideoMedia clip={CLIPS.cctvFeed} manual class="!absolute inset-0 h-full w-full" />
+          <div class="pointer-events-none absolute inset-0" data-vision-layer aria-hidden="true"></div>
+          <div class="pointer-events-none absolute left-3 top-3 flex items-center gap-2 rounded-md bg-black/60 px-2 py-1 font-mono text-[0.62rem] font-semibold tracking-wide sm:left-4 sm:top-4 sm:text-[0.68rem]" aria-hidden="true">
+            <i class="vision-rec h-2 w-2 rounded-full bg-[#ff3b30]"></i> AI live · <span data-vision-count>0 people</span>
+          </div>
+          <div class="pointer-events-none absolute right-3 top-3 grid w-[min(17rem,62%)] gap-1.5 sm:right-4 sm:top-4" data-vision-toasts aria-hidden="true"></div>
         </div>
       </div>
 
-      <ul class="grid gap-3 self-start rounded-[1.75rem] bg-white/[0.07] p-7 md:p-8">
-        {
-          [
-            ['Object detection and counting', 'People, vehicles, animals, products.'],
-            ['Safety and PPE checks', 'Helmets, vests and restricted-zone alerts.'],
-            ['Plate and meter reading', 'Number plates, gauges and labels turned into data.'],
-            ['Quality inspection', 'Defects and wrong parts caught on the line.'],
-            ['Works anywhere', 'On camera, on an edge box, or in the cloud.']
-          ].map(([t, d]) => (
-            <li class="border-t border-white/10 pt-4 first:border-t-0 first:pt-0">
-              <p class="text-base font-bold">{t}</p>
-              <p class="mt-1 text-sm text-white/60">{d}</p>
-            </li>
-          ))
-        }
-      </ul>
+      <!-- Alert log, fills as the clip plays -->
+      <div class="flex flex-col rounded-[1.75rem] bg-white/[0.07] p-6 md:p-7">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold">Alerts sent</h3>
+          <span class="rounded-full bg-white/10 px-2.5 py-1 font-mono text-[0.65rem] text-white/70">CAM 2 · living room</span>
+        </div>
+        <ol class="mt-4 grid min-h-[12rem] content-start gap-2" data-vision-log aria-live="polite">
+          <li class="text-sm text-white/45" data-vision-empty>Waiting for the first event…</li>
+        </ol>
+        <p class="mt-auto border-t border-white/10 pt-4 text-xs leading-relaxed text-white/50">
+          Each alert goes to WhatsApp, Telegram or your control room with a snapshot, and the clip is saved for evidence. You choose what counts as an alert and who gets it.
+        </p>
+      </div>
     </div>
 
     <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {
         cases.map((c) => (
-          <article class="group overflow-hidden rounded-[1.5rem] bg-white/[0.07]">
-            <div class="relative aspect-[16/10]">
-              <VideoMedia clip={c.clip} hover class="h-full w-full" />
-              <div class="vision-box vision-box--static" style="left:22%;top:28%;width:42%;height:48%;" aria-hidden="true"></div>
+          <article class="group overflow-hidden rounded-[1.5rem] bg-white/[0.07]" data-vision={c.id} data-vision-case>
+            <div class="relative aspect-video bg-black">
+              <VideoMedia clip={c.clip} manual class="!absolute inset-0 h-full w-full" />
+              <div class="pointer-events-none absolute inset-0" data-vision-layer aria-hidden="true"></div>
+              <span class="pointer-events-none absolute bottom-2 left-2 max-w-[calc(100%-1rem)] truncate rounded-md bg-black/65 px-2 py-1 font-mono text-[0.62rem] font-semibold text-[#4ade80]" data-vision-count aria-hidden="true"></span>
             </div>
             <div class="p-5">
               <h3 class="text-base font-bold tracking-tight">{c.title}</h3>
@@ -102,41 +96,243 @@ const cases = [
 
     <div class="mt-10 flex flex-wrap items-center gap-4">
       <Pill href="/contact" label="Request a vision demo" variant="light" />
-      <p class="text-xs text-white/45">Sample clips are illustrative footage. We show you results on your own site footage in a pilot.</p>
+      <p class="max-w-2xl text-xs leading-relaxed text-white/45">
+        Stock footage, real detections: every box above comes from YOLO11 and YOLO-World models run on these clips, not drawn by hand. In a pilot we train on your own cameras.
+      </p>
     </div>
   </Container>
 </section>
 
 <style is:global>
-  .vision-box {
+  .vbox {
     position: absolute;
-    border: 2px solid #4ade80;
-    border-radius: 0.35rem;
-    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35), 0 0 18px rgb(74 222 128 / 0.35);
-    animation: vision-pulse 3.6s ease-in-out infinite;
+    border: 2px solid var(--c, #4ade80);
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35), 0 0 14px color-mix(in srgb, var(--c, #4ade80) 45%, transparent);
+    transition: opacity 0.2s;
   }
-  .vision-box span {
+  .vbox b {
     position: absolute;
     left: -2px;
-    top: -1.5rem;
-    padding: 0.15rem 0.45rem;
-    background: #4ade80;
-    color: #04210f;
-    font-size: 0.7rem;
-    font-weight: 700;
-    border-radius: 0.25rem;
+    bottom: 100%;
+    margin-bottom: 2px;
+    padding: 1px 5px;
+    background: var(--c, #4ade80);
+    color: #06140c;
+    font: 700 0.62rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+    border-radius: 3px;
     white-space: nowrap;
   }
-  .vision-box--static {
-    opacity: 0.85;
-    animation: none;
-    border-color: #4ade80;
+  .vbox.is-alert { animation: vbox-alert 0.8s ease-in-out infinite alternate; }
+  .vbox.is-alert b { color: #fff; }
+  @keyframes vbox-alert { to { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35), 0 0 26px var(--c); } }
+  [data-vision-case] .vbox b { font-size: 0.55rem; }
+  .vtoast {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    padding: 0.5rem 0.65rem;
+    border-radius: 0.6rem;
+    background: rgb(12 12 14 / 0.82);
+    backdrop-filter: blur(8px);
+    border-left: 3px solid var(--c);
+    font-size: 0.7rem;
+    line-height: 1.3;
+    animation: vtoast-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  @keyframes vision-pulse {
-    0%, 100% { opacity: 1; transform: translate(0, 0); }
-    50% { opacity: 0.55; transform: translate(6px, -4px); }
+  .vtoast strong { display: block; font-size: 0.74rem; }
+  .vtoast small { color: rgb(255 255 255 / 0.55); }
+  .vtoast.is-out { animation: vtoast-out 0.4s ease both; }
+  @keyframes vtoast-in { from { opacity: 0; transform: translateX(16px); } }
+  @keyframes vtoast-out { to { opacity: 0; transform: translateX(16px); } }
+  .vlog { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.7rem; padding: 0.6rem 0.75rem; border-radius: 0.75rem; background: rgb(255 255 255 / 0.05); animation: vtoast-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .vlog i { grid-row: span 2; margin-top: 0.3rem; width: 0.55rem; height: 0.55rem; border-radius: 999px; background: var(--c); }
+  .vlog strong { font-size: 0.82rem; }
+  .vlog small { font-size: 0.72rem; color: rgb(255 255 255 / 0.5); }
+  .vision-rec { animation: vision-rec 1.2s steps(1) infinite; }
+  @keyframes vision-rec { 50% { opacity: 0.2; } }
+  @media (max-width: 639px) {
+    [data-vision-main] .vbox b { font-size: 0.55rem; }
+    .vtoast { font-size: 0.62rem; padding: 0.35rem 0.5rem; }
+    .vtoast small { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .vision-box { animation: none; }
+    .vbox.is-alert, .vision-rec, .vtoast, .vlog { animation: none; }
   }
 </style>
+
+<script>
+  import { playVideo, pauseVideo, canAutoplay } from '../../scripts/videoMedia';
+
+  type Box = [number, number, number, number, string, number];
+  type Track = { id: string; duration: number; frames: { t: number; b: Box[] }[] };
+
+  // Display names and colours per model label. Red = needs action.
+  const STYLE: Record<string, { name: string; c: string; alert?: boolean }> = {
+    person: { name: 'Person', c: '#4ade80' },
+    backpack: { name: 'Backpack', c: '#facc15' },
+    handgun: { name: 'Weapon', c: '#ff3b30', alert: true },
+    car: { name: 'Car', c: '#60a5fa' },
+    motorcycle: { name: 'Motorbike', c: '#f472b6' },
+    bicycle: { name: 'Bicycle', c: '#f472b6' },
+    bus: { name: 'Bus', c: '#a78bfa' },
+    truck: { name: 'Truck', c: '#a78bfa' },
+    glove: { name: 'Glove on', c: '#4ade80' },
+    elephant: { name: 'Elephant', c: '#ff9f0a' },
+    'cardboard box': { name: 'Parcel', c: '#facc15' }
+  };
+  const style = (l: string) => STYLE[l] ?? { name: l, c: '#4ade80' };
+
+  // Alerts for the main CCTV clip: fired the first time a condition holds in a loop.
+  const MAIN_EVENTS = [
+    { key: 'intruder', test: (b: Box[]) => b.some((x) => x[4] === 'person'), c: '#ff9f0a', title: 'Intruder detected', sub: 'Person in the room at 02:32 AM, outside working hours' },
+    { key: 'two', test: (b: Box[]) => b.filter((x) => x[4] === 'person').length >= 2, c: '#ff9f0a', title: 'Second person', sub: 'Two people tracked on CAM 2' },
+    { key: 'weapon', test: (b: Box[]) => b.some((x) => x[4] === 'handgun'), c: '#ff3b30', title: 'Weapon detected', sub: 'Handgun on the sofa · guard and owner alerted' },
+    { key: 'bag', test: (b: Box[]) => b.some((x) => x[4] === 'backpack'), c: '#facc15', title: 'Bag being taken', sub: 'Backpack moved from the table · clip saved' }
+  ];
+
+  const cache = new Map<string, Promise<Track>>();
+  const load = (id: string) => {
+    if (!cache.has(id)) cache.set(id, fetch(`/data/vision/${id}.json`).then((r) => r.json()));
+    return cache.get(id)!;
+  };
+
+  const iou = (a: Box, b: Box) => {
+    const x1 = Math.max(a[0], b[0]), y1 = Math.max(a[1], b[1]);
+    const x2 = Math.min(a[0] + a[2], b[0] + b[2]), y2 = Math.min(a[1] + a[3], b[1] + b[3]);
+    const i = Math.max(0, x2 - x1) * Math.max(0, y2 - y1);
+    return i / (a[2] * a[3] + b[2] * b[3] - i || 1);
+  };
+
+  // Boxes at time t: take the sample before t and slide each box toward its match in the next sample.
+  function boxesAt(track: Track, t: number): Box[] {
+    const f = track.frames;
+    let lo = 0, hi = f.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (f[mid].t <= t) lo = mid; else hi = mid - 1;
+    }
+    const a = f[lo], b = f[lo + 1];
+    if (!b) return a.b;
+    const k = Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t || 1)));
+    return a.b.map((box) => {
+      let best: Box | null = null, score = 0.2;
+      for (const nb of b.b) if (nb[4] === box[4]) { const s = iou(box, nb); if (s > score) { score = s; best = nb; } }
+      if (!best) return box;
+      const nb = best;
+      const lerp = (i: 0 | 1 | 2 | 3) => box[i] + (nb[i] - box[i]) * k;
+      return [lerp(0), lerp(1), lerp(2), lerp(3), box[4], box[5]] as Box;
+    });
+  }
+
+  function draw(layer: HTMLElement, boxes: Box[]) {
+    const pool = layer.children;
+    while (pool.length < boxes.length) {
+      const el = document.createElement('div');
+      el.className = 'vbox';
+      el.appendChild(document.createElement('b'));
+      layer.appendChild(el);
+    }
+    for (let i = 0; i < pool.length; i++) {
+      const el = pool[i] as HTMLElement;
+      const box = boxes[i];
+      if (!box) { el.style.opacity = '0'; continue; }
+      const s = style(box[4]);
+      el.style.cssText = `opacity:1;left:${box[0]}%;top:${box[1]}%;width:${box[2]}%;height:${box[3]}%;--c:${s.c}`;
+      el.classList.toggle('is-alert', !!s.alert);
+      const label = s.alert ? `⚠ ${s.name}` : `${s.name} ${box[5].toFixed(2)}`;
+      const tag = el.firstChild as HTMLElement;
+      if (tag.textContent !== label) tag.textContent = label;
+    }
+  }
+
+  function counts(boxes: Box[]) {
+    const m = new Map<string, number>();
+    boxes.forEach((b) => m.set(style(b[4]).name, (m.get(style(b[4]).name) ?? 0) + 1));
+    return Array.from(m, ([n, c]) => `${n} ×${c}`).join(' · ');
+  }
+
+  function bind(root: HTMLElement) {
+    if (root.dataset.bound) return;
+    root.dataset.bound = '1';
+    const id = root.dataset.vision!;
+    const video = root.querySelector('video');
+    const layer = root.querySelector<HTMLElement>('[data-vision-layer]');
+    const count = root.querySelector<HTMLElement>('[data-vision-count]');
+    const isMain = root.hasAttribute('data-vision-main');
+    const toasts = root.querySelector<HTMLElement>('[data-vision-toasts]');
+    const log = document.querySelector<HTMLElement>('[data-vision-log]');
+    if (!video || !layer) return;
+
+    let track: Track | null = null;
+    let raf = 0;
+    let fired = new Set<string>();
+    let lastT = 0;
+
+    const toast = (e: (typeof MAIN_EVENTS)[number], t: number) => {
+      if (toasts) {
+        const el = document.createElement('div');
+        el.className = 'vtoast';
+        el.style.setProperty('--c', e.c);
+        el.innerHTML = `<div><strong></strong><small></small></div>`;
+        el.querySelector('strong')!.textContent = e.title;
+        el.querySelector('small')!.textContent = e.sub;
+        toasts.prepend(el);
+        while (toasts.children.length > 2) toasts.lastElementChild!.remove();
+        window.setTimeout(() => { el.classList.add('is-out'); window.setTimeout(() => el.remove(), 400); }, 4200);
+      }
+      if (log) {
+        log.querySelector('[data-vision-empty]')?.remove();
+        const li = document.createElement('li');
+        li.className = 'vlog';
+        li.style.setProperty('--c', e.c);
+        const secs = 31 + Math.floor(t);
+        li.innerHTML = `<i></i><strong></strong><small></small>`;
+        li.querySelector('strong')!.textContent = e.title;
+        li.querySelector('small')!.textContent = `02:32:${String(secs % 60).padStart(2, '0')} AM · ${e.sub}`;
+        log.prepend(li);
+        while (log.children.length > 4) log.lastElementChild!.remove();
+      }
+    };
+
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      if (!track || video.readyState < 2) return;
+      const t = video.currentTime;
+      if (t < lastT - 1) fired = new Set(); // clip looped
+      lastT = t;
+      const boxes = boxesAt(track, t);
+      draw(layer, boxes);
+      if (isMain) {
+        const n = boxes.filter((b) => b[4] === 'person').length;
+        if (count) count.textContent = `${n} ${n === 1 ? 'person' : 'people'}`;
+        for (const e of MAIN_EVENTS) if (!fired.has(e.key) && e.test(boxes)) { fired.add(e.key); toast(e, t); }
+      } else if (count) {
+        const txt = boxes.length ? counts(boxes) : 'Scanning…';
+        if (count.textContent !== txt) count.textContent = txt;
+      }
+    };
+
+    const start = async () => {
+      if (!canAutoplay()) return;
+      track ??= await load(id);
+      playVideo(video);
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(tick);
+    };
+    const stop = () => { pauseVideo(video); cancelAnimationFrame(raf); };
+
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!isMain && fine) {
+      // cards: play on hover on desktop so four clips are not decoding at once
+      root.addEventListener('mouseenter', start);
+      root.addEventListener('mouseleave', stop);
+      if (count) count.textContent = 'Hover to run detection';
+    } else {
+      new IntersectionObserver(([en]) => (en.isIntersecting ? start() : stop()), { threshold: 0.35 }).observe(root);
+    }
+  }
+
+  const init = () => document.querySelectorAll<HTMLElement>('[data-vision]').forEach(bind);
+  document.addEventListener('astro:page-load', init);
+</script>

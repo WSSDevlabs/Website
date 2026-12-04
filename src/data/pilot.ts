@@ -1,4 +1,4 @@
-// How every project starts. Shown on the home page and on /resources.
+// How every project starts. Shown on /process.
 export const PILOT_STEPS = [
   {
     title: 'Site visit',

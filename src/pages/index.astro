@@ -8,14 +8,12 @@ import VideoMedia from '../components/media/VideoMedia.astro';
 import CTABand from '../components/sections/CTABand.astro';
 import HomeSectors from '../components/sections/HomeSectors.astro';
 import HomeVision from '../components/sections/HomeVision.astro';
-import HomeAIFeatures from '../components/sections/HomeAIFeatures.astro';
-import HomeCloudAI from '../components/sections/HomeCloudAI.astro';
+import HomeAIStack from '../components/sections/HomeAIStack.astro';
 import TrustedPartners from '../components/sections/TrustedPartners.astro';
 import MarketplaceAndExpressBanner from '../components/sections/MarketplaceAndExpressBanner.astro';
 import { CLIPS } from '../data/media';
 import { SECTORS } from '../data/sectors';
 import { SERVICE_CATEGORIES } from '../data/serviceCategories';
-import { PILOT_STEPS } from '../data/pilot';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -70,8 +68,7 @@ const STORY: Record<string, string> = {
   <HomeHero />
 
   <HomeVision />
-  <HomeAIFeatures />
-  <HomeCloudAI />
+  <HomeAIStack />
 
   <!-- Why WSS: label left, statement right, two stat cards -->
   <section class="py-20 md:py-28">
@@ -101,7 +98,7 @@ const STORY: Record<string, string> = {
           <p class="text-sm leading-relaxed text-white/65">
             We start where the work happens, in the field, the plant or the shop. We listen, we connect what we find, and we turn it into simple tools your team can trust.
           </p>
-          <Pill href="/resources#consult" label="See how we work" variant="light" class="mt-5" />
+          <Pill href="/process" label="See how we work" variant="light" class="mt-5" />
         </div>
       </div>
 
@@ -191,38 +188,6 @@ const STORY: Record<string, string> = {
   </section>
 
   <HomeSectors />
-
-  <!-- How a pilot works -->
-  <section class="relative -mt-10 rounded-t-[2.75rem] bg-charcoal pb-20 pt-28 text-white md:-mt-14 md:pb-28 md:pt-36">
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-40 rounded-t-[2.75rem] bg-gradient-to-b from-white/[0.07] to-transparent" aria-hidden="true"></div>
-    <Container class="relative">
-      <SectionHead
-        dark
-        title="Every big change starts with one small step. We try it on your site first, so you see it work before you decide."
-      />
-      <div class="mt-14 grid gap-4 lg:grid-cols-[1fr_1.2fr]">
-        <div class="relative min-h-[22rem] overflow-hidden rounded-[1.75rem] bg-charcoal">
-          <VideoMedia clip={CLIPS.cameraInstall} class="h-full w-full" />
-        </div>
-        <ol class="rounded-[1.75rem] bg-white/[0.07] p-7 md:p-9">
-          {
-            PILOT_STEPS.map((step, i) => (
-              <li class:list={['grid grid-cols-[3rem_1fr] gap-4 py-6', i > 0 && 'border-t border-white/10', i === 0 && 'pt-0', i === PILOT_STEPS.length - 1 && 'pb-0']}>
-                <span class="font-feature text-2xl font-semibold text-white">0{i + 1}</span>
-                <div>
-                  <h3 class="text-base font-bold uppercase tracking-wide text-white">{step.title}</h3>
-                  <p class="mt-2 text-sm leading-relaxed text-white/60">{step.body}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-      <div class="mt-8 flex justify-center">
-        <Pill href="/resources#consult" label="See how consulting works" variant="light" />
-      </div>
-    </Container>
-  </section>
 
   <MarketplaceAndExpressBanner />
   <CTABand

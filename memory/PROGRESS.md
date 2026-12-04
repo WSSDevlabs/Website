@@ -273,3 +273,10 @@ Verified at various points throughout: `astro check` 0 errors repeatedly; a full
 - **Website preview (`WebsitePreview3D.astro`, on Systems/Web page):** 3 HTML-drawn sample sites (Kopi Kampung, AgriSense, Klinik Sihat) in browser frames that fan out in 3D on scroll (GSAP ScrollTrigger) and tilt with the mouse; swipe row on mobile.
 - **Verified:** build 0 errors; Edge + playwright: no console errors, CAD buttons work, 0 px horizontal overflow at 390 px.
 - **Deploy:** Cloudflare Pages auto-deploys `main` to wssdevlabs.com (confirmed live).
+
+## 2026-12-04 — /process page, AI + Cloud merge, live vision detections
+
+- **New nav page `/process` ("How we work", header icon after Services):** stage overview (talk, pilot, build, own it) then sections moved from other pages: consult steps (from /resources), pilot band (from home), Solution Development Process 6 phases + 8-step launch timeline (from /about), handover "what you get" (from /resources). /resources now news + blog only; /about now intro, MVV, story, vision, FAQ. Links that pointed at `/resources#consult` now go to `/process`.
+- **Home `HomeAIStack.astro`** replaces HomeAIFeatures + HomeCloudAI: features + deployment options left, tabbed console right (animated AI-agent run, deploy terminal, Proxmox VM, Ubuntu, htop, Grafana, data-centre video). Screenshots in `public/images/stack/` from Wikimedia Commons, credited under the console.
+- **Home `HomeVision.astro`:** boxes are real model output (YOLO11m / YOLO-World v2-L run offline, JSON in `public/data/vision/<clip>.json`), drawn in sync with `video.currentTime`; main CCTV clip fires alerts (intruder, second person, weapon, bag) into toasts + an alert log. The old "Vehicle 0.91" label on the pistol is gone. Case cards: traffic clip swapped to 4401 crowd junction; boxes + live counts on hover (desktop) or when on screen (touch).
+- **Store:** icon above "Coming soon" removed.

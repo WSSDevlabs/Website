@@ -1,0 +1,548 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Pill from '../components/ui/Pill.astro';
+import VideoMedia from '../components/media/VideoMedia.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import { CLIPS } from '../data/media';
+import { PILOT_STEPS } from '../data/pilot';
+
+// The whole journey on one page: first chat, pilot on site, the build, then handover and support.
+const STAGES = [
+  { n: '01', title: 'We talk', body: 'A free chat about what is going wrong. No pressure.', href: '#consult' },
+  { n: '02', title: 'We try it on your site', body: 'A small pilot first, so you see it work before you commit.', href: '#pilot' },
+  { n: '03', title: 'We build it', body: 'Six clear phases, from design to testing, with you signing off each one.', href: '#build' },
+  { n: '04', title: 'You own it', body: 'Code, data, guides and training are handed over. We stay for support.', href: '#handover' }
+];
+
+const consult = [
+  {
+    title: 'Tell us what is wrong',
+    body: 'Send a short message through the form or WhatsApp. A few lines about the problem is plenty, and we reply within one business day.'
+  },
+  {
+    title: 'Pick a time that suits you',
+    body: 'Choose a date and a time slot for an online chat over Google Meet, so it fits around your working day.'
+  },
+  {
+    title: 'We listen, then ask',
+    body: 'We hear your story first, then ask a few simple questions about your site, your team and your budget.'
+  },
+  {
+    title: 'You leave with a clear next step',
+    body: 'No hard sell. You walk away knowing what we would try first, how big it would be, and what it would cost.'
+  }
+];
+
+const docs = [
+  {
+    title: 'Clear guides, written for your team',
+    body: 'Before we leave, we write down how everything works, in plain language, so anyone on your team can pick it up on a busy day.'
+  },
+  {
+    title: 'Your data and your code stay yours',
+    body: 'Data lives in your own cloud account or on your own server, and custom code is handed over at the end of the project.'
+  },
+  {
+    title: 'Training that sticks',
+    body: 'We sit with your team and walk through their own tasks, so the system feels familiar before we step back.'
+  },
+  {
+    title: 'Support that does not vanish',
+    body: 'After launch we stay close for updates, fixes and retraining, so the system keeps up as your business changes.'
+  }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'How we work | WSS DevLabs',
+  description: 'How a project with WSS DevLabs runs: the first consultation, a pilot on your site, the build, and handover with training and support.'
+};
+
+const STEPS = [
+  {
+    n: 1,
+    title: 'Discovery call',
+    description:
+      'A call to walk through your goals, current setup, and budget, before anything is scoped or quoted.'
+  },
+  {
+    n: 2,
+    title: 'Proposal & quote',
+    description:
+      'A written proposal with scope, deliverables, timeline, and a fixed price, sent for you to review with no obligation.'
+  },
+  {
+    n: 3,
+    title: 'Contract & deposit',
+    description:
+      'A signed agreement and deposit lock in your start date and the scope agreed in the proposal.'
+  },
+  {
+    n: 4,
+    title: 'Kickoff & requirements',
+    description:
+      'A detailed requirements session, plus your brand assets, content, and account access handed over so we can start.'
+  },
+  {
+    n: 5,
+    title: 'Design sign-off',
+    description:
+      'Wireframes first, then high-fidelity UI, reviewed and approved by you before a single line of code is written.'
+  },
+  {
+    n: 6,
+    title: 'Development sprints',
+    description:
+      'Staged sprints with a staging link you can follow, so you see real progress and can redirect early.'
+  },
+  {
+    n: 7,
+    title: 'QA & client review',
+    description:
+      'Internal testing across devices, then your own review round with revisions before anything is called finished.'
+  },
+  {
+    n: 8,
+    title: 'Sign-off, launch & handover',
+    description:
+      'Formal approval, deployment to production, and full source code, credentials, and documentation handed over.'
+  }
+];
+
+const SOLUTION_PHASES = [
+  {
+    title: 'Requirement Analysis',
+    items: [
+      'Client Consultation: We begin by engaging with clients to understand their specific needs, challenges, and goals.',
+      'Feasibility Study: Our team conducts a feasibility study to assess the technical and economic viability of the proposed solution.',
+      'Requirements Gathering: We gather detailed requirements, including functional and non-functional specifications, to ensure a clear understanding of the project scope.'
+    ]
+  },
+  {
+    title: 'Solution Design',
+    items: [
+      'Architecture Design: We design a scalable and robust architecture that integrates IoT devices, data processing systems, and AI algorithms.',
+      'Component Selection: Our team selects the appropriate hardware (sensors, devices) and software (platforms, frameworks) components to meet the project requirements.',
+      'Data Flow Design: We define the data flow, from data collection at the edge to processing, storage, and analysis, ensuring data integrity and security.'
+    ]
+  },
+  {
+    title: 'Prototyping and Proof of Concept (PoC)',
+    items: [
+      'Rapid Prototyping: We develop a prototype to demonstrate the core functionalities of the solution.',
+      'PoC Development: A proof of concept is created to validate the technical approach, test the feasibility, and gather feedback for improvements.',
+      'Client Review: We present the prototype and PoC to the client for review and approval, making necessary adjustments based on their feedback.'
+    ]
+  },
+  {
+    title: 'Development and Integration',
+    items: [
+      'IoT Device Integration: We integrate IoT sensors and devices into the existing infrastructure, ensuring seamless communication and data exchange.',
+      'Software Development: Our software development team creates custom applications and interfaces for data collection, processing, and analysis.',
+      'AI Model Development: We develop and train AI models to analyze the collected data, generate insights, and automate decision-making processes.'
+    ]
+  },
+  {
+    title: 'Testing and Validation',
+    items: [
+      'Unit and Integration Testing: Each component is thoroughly tested to ensure it functions correctly and integrates smoothly with other components.',
+      'Performance Testing: We test the solution for performance, scalability, and reliability under various conditions and loads.',
+      'Security Testing: Our team conducts rigorous security testing to identify and mitigate potential vulnerabilities.'
+    ]
+  },
+  {
+    title: 'Deployment & Ongoing Support',
+    items: [
+      'Deployment Planning: We create a detailed deployment plan, outlining the steps and timeline for rolling out the solution.',
+      "Implementation & Training: We deploy with minimal disruption to existing operations and train your staff to manage the new system confidently.",
+      'Ongoing Maintenance: We keep the solution up-to-date, secure, and performing optimally after launch.',
+      "Technical Support: Our team resolves issues quickly and rolls out continuous improvements based on your feedback."
+    ]
+  }
+];
+
+---
+
+<BaseLayout
+  title="How We Work: Consultation, Pilot, Build and Handover | WSS DevLabs"
+  description="How a project with WSS DevLabs runs, step by step: a free consultation, a pilot on your site, the build in six phases, then handover with documents, training and support."
+  path="/process"
+  schema={schema}
+>
+  <!-- Intro + the four stages at a glance -->
+  <section class="pb-12 pt-32 md:pb-16 md:pt-44" data-tight>
+    <Container>
+      <div class="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+        <h1 class="font-display text-[clamp(2.6rem,1.4rem+4.6vw,5rem)] font-bold leading-[1] tracking-[-0.04em] text-ink">
+          How we work, from the first chat to long after launch.
+        </h1>
+        <p class="max-w-xl text-base leading-relaxed text-ink-dim lg:pb-2">
+          Every project follows the same path. You always know what happens next, what you will get, and what it costs, before we start each step.
+        </p>
+      </div>
+
+      <ol class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          STAGES.map((s, i) => (
+            <li>
+              <a
+                href={s.href}
+                class:list={[
+                  'group flex h-full flex-col rounded-[1.75rem] p-6 transition-transform duration-300 hover:-translate-y-1',
+                  i === 3 ? 'bg-ink text-white' : 'bg-paper-dim text-ink'
+                ]}
+              >
+                <span class:list={['font-feature text-3xl font-semibold', i === 3 ? 'text-white' : 'text-ink']}>{s.n}</span>
+                <h2 class="mt-8 text-lg font-bold tracking-tight">{s.title}</h2>
+                <p class:list={['mt-2 flex-1 text-sm leading-relaxed', i === 3 ? 'text-white/65' : 'text-ink-dim']}>{s.body}</p>
+                <span class:list={['mt-5 inline-flex items-center gap-1.5 text-xs font-semibold', i === 3 ? 'text-white' : 'text-ink']}>
+                  Read more
+                  <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" /></svg>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </Container>
+  </section>
+
+  <!-- 01 Consult -->
+  <section id="consult" class="scroll-mt-24 py-16 md:py-24">
+    <Container>
+      <SectionHead
+        title="Here is how a conversation with us goes. No pressure, no jargon, and you decide each step."
+        ctaLabel="Book a consultation"
+        ctaHref="/contact"
+      />
+      <ol class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          consult.map((step, i) => (
+            <li class:list={['rounded-[1.75rem] p-7', i % 2 === 0 ? 'bg-paper-dim' : 'bg-tint']}>
+              <span class="font-feature text-3xl font-semibold text-ink">0{i + 1}</span>
+              <h3 class="mt-8 text-base font-bold tracking-tight text-ink">{step.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-dim">{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </Container>
+  </section>
+
+  <!-- 02 Pilot on site -->
+  <section id="pilot" class="relative scroll-mt-24 rounded-t-[2.75rem] bg-charcoal pb-20 pt-24 text-white md:pb-28 md:pt-32">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-40 rounded-t-[2.75rem] bg-gradient-to-b from-white/[0.07] to-transparent" aria-hidden="true"></div>
+    <Container class="relative">
+      <SectionHead
+        dark
+        title="Every big change starts with one small step. We try it on your site first, so you see it work before you decide."
+      />
+      <div class="mt-14 grid gap-4 lg:grid-cols-[1fr_1.2fr]">
+        <div class="relative min-h-[22rem] overflow-hidden rounded-[1.75rem] bg-charcoal">
+          <VideoMedia clip={CLIPS.cameraInstall} class="h-full w-full" />
+        </div>
+        <ol class="rounded-[1.75rem] bg-white/[0.07] p-7 md:p-9">
+          {
+            PILOT_STEPS.map((step, i) => (
+              <li class:list={['grid grid-cols-[3rem_1fr] gap-4 py-6', i > 0 && 'border-t border-white/10', i === 0 && 'pt-0', i === PILOT_STEPS.length - 1 && 'pb-0']}>
+                <span class="font-feature text-2xl font-semibold text-white">0{i + 1}</span>
+                <div>
+                  <h3 class="text-base font-bold tracking-tight text-white">{step.title}</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-white/60">{step.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 03 Build -->
+  <div id="build" class="scroll-mt-24">
+  <!-- Solution Development Process: horizontal timeline. The line fills as the active phase moves on, finished phases get a tick. -->
+  <section class="bg-paper py-16 md:py-24" data-phase-timeline>
+    <Container>
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="h-section" data-split>The Solution Development Process</h2>
+        <p class="mt-4 text-sm leading-relaxed text-ink-dim">Six phases, from the first conversation to support that keeps going after launch. Tap a phase to see what happens in it.</p>
+      </div>
+
+      <!-- Timeline -->
+      <div class="relative mt-14 rounded-[1.75rem] bg-paper-dim px-4 pb-6 pt-8 sm:px-8">
+        <div class="relative">
+          <!-- base line and animated fill (they run between the first and last circle centres) -->
+          <div class="absolute left-[calc(100%/12)] right-[calc(100%/12)] top-5 h-1 -translate-y-1/2 rounded-full bg-ink/10" aria-hidden="true">
+            <div class="h-full w-0 rounded-full bg-accent transition-[width] duration-[900ms] ease-out" data-phase-fill></div>
+          </div>
+
+          <ol class="relative grid grid-cols-6">
+            {
+              SOLUTION_PHASES.map((phase, i) => (
+                <li class="flex flex-col items-center text-center">
+                  <button
+                    type="button"
+                    data-phase-node={i}
+                    aria-label={`Phase ${i + 1}: ${phase.title}`}
+                    class="phase-node group flex flex-col items-center gap-3 outline-none"
+                  >
+                    <span class="phase-dot relative flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink/15 bg-white text-sm font-bold text-ink-dim transition-all duration-500">
+                      <span class="phase-num">{i + 1}</span>
+                      <svg class="phase-check absolute h-5 w-5 scale-0 text-white transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                    </span>
+                    <span class="hidden px-1 text-[0.7rem] font-semibold leading-snug text-ink-dim transition-colors group-aria-selected:text-ink md:block">{phase.title}</span>
+                  </button>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        <!-- Detail of the selected phase -->
+        <div class="mt-8 border-t border-black/10 pt-6">
+          {
+            SOLUTION_PHASES.map((phase, i) => (
+              <div class="phase-panel" data-phase-panel={i} hidden={i !== 0}>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-display text-xl font-bold tracking-tight text-ink">
+                    <span class="mr-2 font-feature text-accent">{String(i + 1).padStart(2, '0')}</span>{phase.title}
+                  </h3>
+                  <p class="text-xs font-semibold text-ink-dim">Phase {i + 1} of {SOLUTION_PHASES.length}</p>
+                </div>
+                <ul class="mt-5 grid gap-4 md:grid-cols-3">
+                  {phase.items.map((item) => {
+                    const [head, ...rest] = item.split(': ');
+                    const desc = rest.join(': ');
+                    return (
+                      <li class="phase-item rounded-[1.25rem] bg-white p-5 text-sm leading-relaxed text-ink-dim">
+                        <strong class="block text-ink">{head}</strong>
+                        {desc}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Eight-step scroll timeline: matte-dark, alternating, line fills as you scroll -->
+  <section id="process" class="relative -mt-10 overflow-hidden rounded-t-[2.75rem] bg-charcoal py-16 md:-mt-14 md:py-24">
+    <div
+      class="pointer-events-none absolute inset-0 opacity-[0.05] [background-image:radial-gradient(circle,white_1px,transparent_1px)] [background-size:26px_26px]"
+      aria-hidden="true"
+    />
+    <Container class="relative">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="h-display-xl !text-[clamp(2.1rem,1.5rem+2vw,3.1rem)] text-white" data-split>
+          How we get you to launch
+        </h2>
+        <p class="mt-4 leading-relaxed text-white/60">
+          From the first call to sign-off, here is exactly what happens and when.
+        </p>
+      </div>
+
+      <div class="relative mt-16" data-timeline-track>
+        <!-- Base rule + scroll-scrubbed fill, desktop -->
+        <div class="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 md:block" aria-hidden="true">
+          <div class="absolute inset-0 bg-white/10" />
+          <div class="absolute inset-0 bg-accent" style="transform-origin: top; transform: scaleY(0);" data-timeline-fill />
+        </div>
+        <!-- Mobile rule -->
+        <div class="absolute left-4 top-0 h-full w-px bg-white/10 md:hidden" aria-hidden="true" />
+
+        <div class="space-y-10 md:space-y-4">
+          {
+            STEPS.map((s, i) => (
+              <div class="relative grid items-start gap-6 pl-12 md:grid-cols-[1fr_2.5rem_1fr] md:gap-x-8 md:pl-0">
+                <span
+                  class="stat-num absolute left-4 top-0 z-10 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full bg-accent text-xs text-white ring-4 ring-charcoal md:relative md:left-auto md:top-auto md:col-start-2 md:mx-auto md:-translate-x-0"
+                >
+                  {s.n}
+                </span>
+
+                {i % 2 === 0 ? (
+                  <>
+                    <div
+                      class="rounded-3xl border border-white/10 bg-charcoal-soft p-6 md:col-start-1 md:row-start-1"
+                      data-reveal="tilt3d"
+                    >
+                      <h3 class="text-lg font-semibold tracking-tight text-white">{s.title}</h3>
+                      <p class="mt-2 text-sm leading-relaxed text-white/60">{s.description}</p>
+                    </div>
+                    <div class="hidden md:col-start-3 md:row-start-1 md:block" aria-hidden="true" />
+                  </>
+                ) : (
+                  <>
+                    <div class="hidden md:col-start-1 md:row-start-1 md:block" aria-hidden="true" />
+                    <div
+                      class="rounded-3xl border border-white/10 bg-charcoal-soft p-6 md:col-start-3 md:row-start-1"
+                      data-reveal="tilt3d"
+                    >
+                      <h3 class="text-lg font-semibold tracking-tight text-white">{s.title}</h3>
+                      <p class="mt-2 text-sm leading-relaxed text-white/60">{s.description}</p>
+                    </div>
+                  </>
+                )}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  </div>
+
+  <!-- 04 Handover: what you get -->
+  <section id="handover" class="scroll-mt-24 py-16 md:py-24">
+    <Container>
+      <SectionHead title="Nothing is left in our heads. Everything we build comes with the documents, training and support to keep it running." ctaLabel="Read the FAQ" ctaHref="/about#faq" />
+      <div class="mt-14 grid gap-4 sm:grid-cols-2">
+        {
+          docs.map((doc, i) => (
+            <div class:list={['rounded-[1.75rem] p-7', i === 0 || i === 3 ? 'bg-paper-dim' : 'bg-tint']}>
+              <span class="font-feature text-sm font-semibold text-accent">0{i + 1}</span>
+              <h3 class="mt-4 text-lg font-bold tracking-tight text-ink">{doc.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-dim">{doc.body}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="mt-10 flex justify-center">
+        <Pill href="/services" label="See what we build" variant="dark" />
+      </div>
+    </Container>
+  </section>
+
+  <CTABand
+    title="Ready for step one?"
+    subtitle="Tell us what is slowing you down. We reply within one business day and book the first chat at a time that suits you."
+    ctaLabel="Consult with us"
+  />
+</BaseLayout>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function initTimelineFill() {
+    const track = document.querySelector<HTMLElement>('[data-timeline-track]');
+    const fill = document.querySelector<HTMLElement>('[data-timeline-fill]');
+    if (!track || !fill) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    gsap.to(fill, {
+      scaleY: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: track, start: 'top 65%', end: 'bottom 65%', scrub: true }
+    });
+  }
+
+  initTimelineFill();
+  document.addEventListener('astro:page-load', initTimelineFill);
+</script>
+
+<style is:global>
+  /* states: done (tick), current (filled red, ringed), later (muted) */
+  .phase-node[data-state='done'] .phase-dot {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fff;
+  }
+  .phase-node[data-state='done'] .phase-num { opacity: 0; }
+  .phase-node[data-state='done'] .phase-check { transform: scale(1); }
+  .phase-node[data-state='current'] .phase-dot {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: #fff;
+    transform: scale(1.12);
+    box-shadow: 0 0 0 6px rgb(18 18 20 / 0.1);
+  }
+  .phase-node[data-state='current'] span.hidden { color: var(--color-ink); }
+  .phase-node:hover .phase-dot { transform: scale(1.1); }
+  .phase-node:focus-visible .phase-dot { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+
+  .phase-panel:not([hidden]) .phase-item {
+    animation: phase-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .phase-panel:not([hidden]) .phase-item:nth-child(2) { animation-delay: 0.08s; }
+  .phase-panel:not([hidden]) .phase-item:nth-child(3) { animation-delay: 0.16s; }
+  .phase-panel:not([hidden]) .phase-item:nth-child(4) { animation-delay: 0.24s; }
+  @keyframes phase-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .phase-panel .phase-item { animation: none !important; }
+    [data-phase-fill] { transition-duration: 0.01ms; }
+  }
+</style>
+
+<script>
+  // The active phase advances every 3.5 seconds once the timeline is on screen. Hovering or tapping a phase jumps to it.
+  function initPhaseTimeline() {
+    document.querySelectorAll<HTMLElement>('[data-phase-timeline]').forEach((root) => {
+      if (root.dataset.bound) return;
+      root.dataset.bound = '1';
+      const nodes = Array.from(root.querySelectorAll<HTMLElement>('[data-phase-node]'));
+      const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-phase-panel]'));
+      const fill = root.querySelector<HTMLElement>('[data-phase-fill]');
+      if (!nodes.length || !fill) return;
+      let current = 0;
+      let timer = 0;
+      let started = false;
+
+      const show = (index: number) => {
+        current = index;
+        nodes.forEach((node, i) => {
+          node.dataset.state = i < index ? 'done' : i === index ? 'current' : 'later';
+          node.setAttribute('aria-selected', i === index ? 'true' : 'false');
+        });
+        panels.forEach((panel, i) => (panel.hidden = i !== index));
+        fill.style.width = `${(index / (nodes.length - 1)) * 100}%`;
+      };
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const play = () => {
+        window.clearInterval(timer);
+        if (reduce) return;
+        timer = window.setInterval(() => {
+          if (!document.body.contains(root)) return window.clearInterval(timer);
+          if (document.hidden) return;
+          show((current + 1) % nodes.length);
+        }, 3500);
+      };
+
+      nodes.forEach((node, i) => {
+        const pick = () => {
+          show(i);
+          play();
+        };
+        node.addEventListener('click', pick);
+        node.addEventListener('mouseenter', pick);
+      });
+
+      show(0);
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting && !started) {
+            started = true;
+            play();
+          }
+        },
+        { threshold: 0.35 }
+      );
+      io.observe(root);
+    });
+  }
+  document.addEventListener('astro:page-load', initPhaseTimeline);
+</script>

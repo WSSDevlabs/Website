@@ -12,100 +12,23 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
 const fmt = (d: Date) => d.toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric' });
 const blogPosts = posts.slice(0, 3);
 
-const consult = [
-  {
-    title: 'Tell us what is wrong',
-    body: 'Send a short message through the form or WhatsApp. A few lines about the problem is plenty, and we reply within one business day.'
-  },
-  {
-    title: 'Pick a time that suits you',
-    body: 'Choose a date and a time slot for an online chat over Google Meet, so it fits around your working day.'
-  },
-  {
-    title: 'We listen, then ask',
-    body: 'We hear your story first, then ask a few simple questions about your site, your team and your budget.'
-  },
-  {
-    title: 'You leave with a clear next step',
-    body: 'No hard sell. You walk away knowing what we would try first, how big it would be, and what it would cost.'
-  }
-];
-
-const docs = [
-  {
-    title: 'Clear guides, written for your team',
-    body: 'Before we leave, we write down how everything works, in plain language, so anyone on your team can pick it up on a busy day.'
-  },
-  {
-    title: 'Your data and your code stay yours',
-    body: 'Data lives in your own cloud account or on your own server, and custom code is handed over at the end of the project.'
-  },
-  {
-    title: 'Training that sticks',
-    body: 'We sit with your team and walk through their own tasks, so the system feels familiar before we step back.'
-  },
-  {
-    title: 'Support that does not vanish',
-    body: 'After launch we stay close for updates, fixes and retraining, so the system keeps up as your business changes.'
-  }
-];
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: 'Resources | WSS DevLabs',
-  description: 'How a consultation with WSS DevLabs works, what documentation you receive, and the latest blog posts and news.'
+  description: 'The latest news and blog posts from WSS DevLabs.'
 };
 ---
 
 <BaseLayout
-  title="Resources: Consult Process, Documentation, Blog and News | WSS DevLabs"
-  description="How a consultation with WSS DevLabs works, what documentation you receive at handover, and our latest blog posts and news."
+  title="Resources: News and Blog | WSS DevLabs"
+  description="News, plain-language blog posts and updates on technology, policy and running a business in Malaysia, from WSS DevLabs."
   path="/resources"
   schema={schema}
 >
   <!-- News (magazine layout) -->
   <NewsMagazine />
-
-  <!-- Consult process -->
-  <section id="consult" class="scroll-mt-24 py-16 md:py-24">
-    <Container>
-      <SectionHead
-        title="Here is how a conversation with us goes. No pressure, no jargon, and you decide each step."
-        ctaLabel="Book a consultation"
-        ctaHref="/contact"
-      />
-      <ol class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          consult.map((step, i) => (
-            <li class:list={['rounded-[1.75rem] p-7', i % 2 === 0 ? 'bg-paper-dim' : 'bg-tint']}>
-              <span class="font-feature text-3xl font-semibold text-ink">0{i + 1}</span>
-              <h3 class="mt-8 text-base font-bold uppercase tracking-wide text-ink">{step.title}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-ink-dim">{step.body}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </Container>
-  </section>
-
-  <!-- Documentation (dark band, rounded top over the previous section) -->
-  <section id="documentation" class="relative -mt-10 scroll-mt-24 rounded-t-[2.75rem] bg-charcoal pb-20 pt-28 text-white md:-mt-14 md:pb-28 md:pt-36">
-    <Container>
-      <SectionHead dark title="Nothing is left in our heads. Everything we build comes with the documents, training and support to keep it running." />
-      <div class="mt-14 grid gap-4 sm:grid-cols-2">
-        {
-          docs.map((doc, i) => (
-            <div class="rounded-[1.75rem] bg-white/[0.07] p-7">
-              <span class="font-feature text-sm font-semibold text-accent">0{i + 1}</span>
-              <h3 class="mt-4 text-lg font-bold tracking-tight text-white">{doc.title}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-white/60">{doc.body}</p>
-            </div>
-          ))
-        }
-      </div>
-    </Container>
-  </section>
 
   <!-- Blog -->
   <section id="blog" class="scroll-mt-24 py-16 md:py-24">
