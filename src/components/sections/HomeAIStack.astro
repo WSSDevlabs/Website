@@ -3,8 +3,6 @@
 // a live-feeling console of the real tools (agent run, terminal, VM, OS, monitoring) on the right.
 import Container from '../ui/Container.astro';
 import Pill from '../ui/Pill.astro';
-import VideoMedia from '../media/VideoMedia.astro';
-import { CLIPS } from '../../data/media';
 
 const features = [
   {
@@ -76,8 +74,7 @@ const tabs = [
   { id: 'vm', label: 'Virtual machines', caption: 'Proxmox VE: the virtual machines and storage your AI runs on.', img: '/images/stack/proxmox.webp' },
   { id: 'os', label: 'Linux OS', caption: 'Ubuntu 24.04 LTS, the server OS we set up, patch and harden.', img: '/images/stack/ubuntu.webp' },
   { id: 'monitor', label: 'Monitoring', caption: 'htop on a server: CPU, memory and every running process.', img: '/images/stack/htop.webp' },
-  { id: 'dash', label: 'Dashboards', caption: 'Grafana dashboards for uptime, load and cost, with alerts.', img: '/images/stack/grafana.webp' },
-  { id: 'dc', label: 'Data centre', caption: 'Hosted in a data centre, or on servers in your own building.' }
+  { id: 'dash', label: 'Dashboards', caption: 'Grafana dashboards for uptime, load and cost, with alerts.', img: '/images/stack/grafana.webp' }
 ];
 
 const flow = ['Cameras and sensors', 'Edge box', 'AI in the cloud', 'Dashboard and alerts'];
@@ -180,7 +177,6 @@ const flow = ['Cameras and sensors', 'Edge box', 'AI in the cloud', 'Dashboard a
                   {t.img && (
                     <img src={t.img} alt={t.caption} loading="lazy" decoding="async" width="1400" height="788" class="stack-shot h-full w-full object-cover object-left-top" />
                   )}
-                  {t.id === 'dc' && <VideoMedia clip={CLIPS.datacenter} manual class="!absolute inset-0 h-full w-full" />}
                 </div>
               ))
             }
@@ -217,8 +213,6 @@ const flow = ['Cameras and sensors', 'Edge box', 'AI in the cloud', 'Dashboard a
   .stack-tab[aria-selected='true'] { color: #fff; background: rgb(255 255 255 / 0.08); }
   .stack-panel { opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s 0.5s; }
   .stack-panel.is-active { opacity: 1; visibility: visible; transition: opacity 0.5s ease; }
-  .stack-shot { transform: scale(1.04); transition: transform 7s linear; }
-  .stack-panel.is-active .stack-shot { transform: scale(1.12) translate(-2%, -2%); }
   .stack-term { color: #cfd6df; }
   .term-line { white-space: pre-wrap; word-break: break-word; }
   .term-cmd { color: #fff; }
@@ -234,13 +228,12 @@ const flow = ['Cameras and sensors', 'Edge box', 'AI in the cloud', 'Dashboard a
   [data-term].is-typing .term-line { opacity: 0; transform: translateY(4px); }
   [data-term].is-typing .term-line.is-on { opacity: 1; transform: none; transition: opacity 0.25s, transform 0.25s; }
   @media (prefers-reduced-motion: reduce) {
-    .stack-shot, .stack-panel.is-active .stack-shot { transform: none; transition: none; }
     .term-caret { animation: none; }
   }
 </style>
 
 <script>
-  import { playVideo, pauseVideo, canAutoplay } from '../../scripts/videoMedia';
+  import { canAutoplay } from '../../scripts/videoMedia';
 
   const DWELL = 7000;
 
@@ -279,12 +272,6 @@ const flow = ['Cameras and sensors', 'Edge box', 'AI in the cloud', 'Dashboard a
         tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
         if (caption) caption.textContent = captions[i] ?? '';
         type(panels[i]);
-        panels.forEach((p, k) => {
-          const v = p.querySelector('video');
-          if (!v) return;
-          if (k === i && visible && !reduce) playVideo(v);
-          else pauseVideo(v);
-        });
         restart();
       };
 
@@ -310,7 +297,6 @@ const flow = ['Cameras and sensors', 'Edge box', 'AI in the cloud', 'Dashboard a
         if (visible && !was) show(current);
         if (!visible) {
           window.clearTimeout(timer);
-          panels.forEach((p) => { const v = p.querySelector('video'); if (v) pauseVideo(v); });
         }
       }, { threshold: 0.3 }).observe(root);
     });

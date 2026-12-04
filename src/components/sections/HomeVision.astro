@@ -322,15 +322,8 @@ const cases = [
     };
     const stop = () => { pauseVideo(video); cancelAnimationFrame(raf); };
 
-    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (!isMain && fine) {
-      // cards: play on hover on desktop so four clips are not decoding at once
-      root.addEventListener('mouseenter', start);
-      root.addEventListener('mouseleave', stop);
-      if (count) count.textContent = 'Hover to run detection';
-    } else {
-      new IntersectionObserver(([en]) => (en.isIntersecting ? start() : stop()), { threshold: 0.35 }).observe(root);
-    }
+    // every clip plays and loops by itself while it is on screen
+    new IntersectionObserver(([en]) => (en.isIntersecting ? start() : stop()), { threshold: 0.3 }).observe(root);
   }
 
   const init = () => document.querySelectorAll<HTMLElement>('[data-vision]').forEach(bind);

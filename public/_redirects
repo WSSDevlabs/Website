@@ -27,8 +27,6 @@
 /work                                 /about                                                               301
 /work/*                               /about                                                               301
 
-# Process page merged into About (2026-08-26)
-/process                              /about#process                                                       301
 
 # FAQ page merged into Express (2026-08-26)
 /faq /about#faq 301
