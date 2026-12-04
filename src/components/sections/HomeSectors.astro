@@ -35,7 +35,6 @@ const start = Math.floor(SECTORS.length / 2);
               <img src={sector.image} alt="" loading="lazy" width="1200" height="800" draggable="false" />
             </div>
             <h3 class="deck-title">{sector.name}</h3>
-            <p class="deck-label">Description</p>
             <p class="deck-body">{sector.summary}</p>
             <div class="deck-foot deck-foot--end">
               <a href={`/solutions#${sector.slug}`} class="deck-go" aria-label={`Explore ${sector.name}`} tabindex={i === start ? 0 : -1}>
