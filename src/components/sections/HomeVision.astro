@@ -1,0 +1,142 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHead from '../ui/SectionHead.astro';
+import Pill from '../ui/Pill.astro';
+import VideoMedia from '../media/VideoMedia.astro';
+import { CLIPS } from '../../data/media';
+
+// Detection boxes drawn over the main clip (position in %, label, tone).
+const boxes = [
+  { x: 12, y: 42, w: 22, h: 34, label: 'Person 0.97', delay: 0 },
+  { x: 48, y: 30, w: 26, h: 40, label: 'Person 0.94', delay: 1.2 },
+  { x: 78, y: 52, w: 16, h: 26, label: 'Vehicle 0.91', delay: 2.4 }
+];
+
+const cases = [
+  {
+    clip: CLIPS.cityTraffic,
+    title: 'Traffic and vehicle counting',
+    body: 'Count cars, bikes and trucks by lane, read queue length and flag stopped vehicles for smart city and plant gates.'
+  },
+  {
+    clip: CLIPS.wasteSorting,
+    title: 'Waste and material sorting',
+    body: 'Recognise plastic, paper and metal on the belt so sorting lines and waste-to-energy feed stay clean.'
+  },
+  {
+    clip: CLIPS.cropIrrigation,
+    title: 'Crop and plantation health',
+    body: 'Spot stress, disease and gaps from drone or camera images, then see which rows need attention first.'
+  },
+  {
+    clip: CLIPS.circuitMachine,
+    title: 'Defect inspection on the line',
+    body: 'Catch scratches, missing parts and wrong labels in real time, before a bad batch leaves the factory.'
+  }
+];
+---
+
+<section class="relative overflow-hidden bg-charcoal py-20 text-white md:py-28" data-tight id="computer-vision">
+  <div class="pointer-events-none absolute inset-0 opacity-60" style="background: radial-gradient(55% 45% at 70% 20%, rgb(255 255 255 / 0.08), transparent 70%);" aria-hidden="true"></div>
+  <Container class="relative">
+    <SectionHead
+      dark
+      title="Computer vision: cameras that see, count and flag problems for you, all day."
+      body="Our main product. We train vision models on your own footage, run them on a camera, a small edge box or the cloud, and send alerts and numbers to a dashboard your team already understands."
+      ctaLabel="Talk to us about vision"
+      ctaHref="/contact"
+    />
+
+    <div class="mt-14 grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+      <div class="relative min-h-[22rem] overflow-hidden rounded-[1.75rem] bg-black md:min-h-[30rem]">
+        <VideoMedia clip={CLIPS.cctvFeed} class="!absolute inset-0 h-full w-full" />
+        <div class="vision-overlay pointer-events-none absolute inset-0" aria-hidden="true">
+          {
+            boxes.map((b) => (
+              <div class="vision-box" style={`left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;animation-delay:${b.delay}s`}>
+                <span>{b.label}</span>
+              </div>
+            ))
+          }
+        </div>
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-6 md:p-8">
+          <h3 class="font-display text-xl font-bold tracking-tight md:text-2xl">Live detection on a camera feed</h3>
+          <p class="mt-1 max-w-md text-sm text-white/70">People, vehicles and objects found and tracked frame by frame. Illustrative footage and overlay.</p>
+        </div>
+      </div>
+
+      <ul class="grid gap-3 self-start rounded-[1.75rem] bg-white/[0.07] p-7 md:p-8">
+        {
+          [
+            ['Object detection and counting', 'People, vehicles, animals, products.'],
+            ['Safety and PPE checks', 'Helmets, vests and restricted-zone alerts.'],
+            ['Plate and meter reading', 'Number plates, gauges and labels turned into data.'],
+            ['Quality inspection', 'Defects and wrong parts caught on the line.'],
+            ['Works anywhere', 'On camera, on an edge box, or in the cloud.']
+          ].map(([t, d]) => (
+            <li class="border-t border-white/10 pt-4 first:border-t-0 first:pt-0">
+              <p class="text-base font-bold">{t}</p>
+              <p class="mt-1 text-sm text-white/60">{d}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        cases.map((c) => (
+          <article class="group overflow-hidden rounded-[1.5rem] bg-white/[0.07]">
+            <div class="relative aspect-[16/10]">
+              <VideoMedia clip={c.clip} hover class="h-full w-full" />
+              <div class="vision-box vision-box--static" style="left:22%;top:28%;width:42%;height:48%;" aria-hidden="true"></div>
+            </div>
+            <div class="p-5">
+              <h3 class="text-base font-bold tracking-tight">{c.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/60">{c.body}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center gap-4">
+      <Pill href="/contact" label="Request a vision demo" variant="light" />
+      <p class="text-xs text-white/45">Sample clips are illustrative footage. We show you results on your own site footage in a pilot.</p>
+    </div>
+  </Container>
+</section>
+
+<style is:global>
+  .vision-box {
+    position: absolute;
+    border: 2px solid #4ade80;
+    border-radius: 0.35rem;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35), 0 0 18px rgb(74 222 128 / 0.35);
+    animation: vision-pulse 3.6s ease-in-out infinite;
+  }
+  .vision-box span {
+    position: absolute;
+    left: -2px;
+    top: -1.5rem;
+    padding: 0.15rem 0.45rem;
+    background: #4ade80;
+    color: #04210f;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border-radius: 0.25rem;
+    white-space: nowrap;
+  }
+  .vision-box--static {
+    opacity: 0.85;
+    animation: none;
+    border-color: #4ade80;
+  }
+  @keyframes vision-pulse {
+    0%, 100% { opacity: 1; transform: translate(0, 0); }
+    50% { opacity: 0.55; transform: translate(6px, -4px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vision-box { animation: none; }
+  }
+</style>

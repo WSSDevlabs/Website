@@ -7,6 +7,9 @@ import Pill from '../components/ui/Pill.astro';
 import VideoMedia from '../components/media/VideoMedia.astro';
 import CTABand from '../components/sections/CTABand.astro';
 import HomeSectors from '../components/sections/HomeSectors.astro';
+import HomeVision from '../components/sections/HomeVision.astro';
+import HomeAIFeatures from '../components/sections/HomeAIFeatures.astro';
+import HomeCloudAI from '../components/sections/HomeCloudAI.astro';
 import TrustedPartners from '../components/sections/TrustedPartners.astro';
 import MarketplaceAndExpressBanner from '../components/sections/MarketplaceAndExpressBanner.astro';
 import { CLIPS } from '../data/media';
@@ -59,12 +62,16 @@ const STORY: Record<string, string> = {
 ---
 
 <BaseLayout
-  title="WSS DevLabs: AI, IoT and System Solutions for Malaysian Industry"
-  description="AI, IoT and intelligent systems for agriculture, biomass, smart cities, energy, waste-to-energy and SMEs in Malaysia. Designed, built, supported and taught by one team."
+  title="WSS DevLabs: Computer Vision, AI and Cloud Solutions for Malaysian Industry"
+  description="Computer vision, AI and cloud deployment, plus IoT and intelligent systems for agriculture, biomass, smart cities, energy, waste-to-energy and SMEs in Malaysia. Designed, built, supported and taught by one team."
   path="/"
   schema={schema}
 >
   <HomeHero />
+
+  <HomeVision />
+  <HomeAIFeatures />
+  <HomeCloudAI />
 
   <!-- Why WSS: label left, statement right, two stat cards -->
   <section class="py-20 md:py-28">

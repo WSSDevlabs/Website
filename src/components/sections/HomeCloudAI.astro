@@ -1,0 +1,65 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHead from '../ui/SectionHead.astro';
+import Pill from '../ui/Pill.astro';
+import VideoMedia from '../media/VideoMedia.astro';
+import { CLIPS } from '../../data/media';
+
+const options = [
+  {
+    title: 'Cloud virtual machine',
+    body: 'Your AI runs on its own VM, with GPU when the model needs it. Scale up for a busy season, scale down after.'
+  },
+  {
+    title: 'Private cloud or on-premise',
+    body: 'Footage and data stay inside your network or a Malaysian data centre when your policy or PDPA requires it.'
+  },
+  {
+    title: 'Edge plus cloud',
+    body: 'Small box at the camera for instant alerts, cloud for training, storage and reports. One system, managed together.'
+  }
+];
+
+const flow = ['Cameras and sensors', 'Edge box', 'AI in the cloud', 'Dashboard and alerts'];
+---
+
+<section class="relative overflow-hidden bg-charcoal-soft py-20 text-white md:py-28" id="cloud-ai">
+  <Container>
+    <SectionHead
+      dark
+      title="Cloud and AI: your models run on a VM we set up, watch and keep updated."
+      body="No need to buy servers or hire a team to run them. We deploy the AI on cloud virtual machines, or on your own servers, and look after uptime, security and cost."
+    />
+
+    <div class="mt-14 grid gap-4 lg:grid-cols-[1.1fr_1fr]">
+      <div class="relative min-h-[20rem] overflow-hidden rounded-[1.75rem] bg-black">
+        <VideoMedia clip={CLIPS.datacenter} class="!absolute inset-0 h-full w-full" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" aria-hidden="true"></div>
+        <ol class="absolute inset-x-0 bottom-0 grid gap-2 p-6 sm:grid-cols-4 md:p-8">
+          {
+            flow.map((step, i) => (
+              <li class="rounded-xl bg-white/10 px-3 py-3 text-sm font-semibold backdrop-blur-md">
+                <span class="text-white/50">{i + 1}. </span>{step}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="grid gap-4">
+        {
+          options.map((o) => (
+            <article class="rounded-[1.5rem] bg-white/[0.07] p-6">
+              <h3 class="text-base font-bold tracking-tight">{o.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/60">{o.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mt-10">
+      <Pill href="/contact" label="Plan your AI deployment" variant="light" />
+    </div>
+  </Container>
+</section>
